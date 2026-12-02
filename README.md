@@ -1,24 +1,21 @@
 # Data Broker Removal
 
-A portable agent skill that runs a GDPR data-broker removal campaign for one
-person, end to end: interview, inventory, tiered broker list, personalised
-erasure requests, tracking, and escalation to a data-protection authority.
-In effect — Incogni, but free, run locally by your own agent.
+A skill for OpenCode, Claude Code and Codex that runs a GDPR data-broker removal
+campaign for one person. It asks for your details, finds where you are listed,
+emails the brokers, tracks the 30-day deadlines, and complains to the regulator
+if they ignore you.
 
-One universal method, three front doors: **OpenCode**, **Claude Code**, and
-**Codex**. The skill file is identical everywhere; only the install path and the
-command you type change.
+It does the same job as Incogni, from your own mailbox, for free. Everything it
+learns stays on your machine.
 
-The package contains no personal data. Everything a campaign learns stays in a
-local state directory with mode `0600`.
+## Requirements
 
-## What you need
-
-- OpenCode V2, Claude Code, or Codex. Any other agent that can load a
-  `SKILL.md` and search the web also works.
-- For sending: browser automation with a logged-in Gmail tab, or another mail
-  tool. Without it the skill still works, but only produces drafts and a queue.
-- About 30–60 minutes for the interview and inventory, then a few minutes a week.
+- OpenCode, Claude Code or Codex. Other agents that load a `SKILL.md` and can
+  search the web should also work.
+- A browser the agent can drive, with a logged-in Gmail tab, if you want it to
+  send. Without that it writes the letters and queues them for you to send
+  yourself.
+- 30 to 60 minutes for the questions and research, then a few minutes a week.
 
 ## Install
 
@@ -28,124 +25,100 @@ cd data-broker-removal
 ./install.sh
 ```
 
-With no argument the installer detects which hosts you have and installs for
-each. To be explicit:
+With no argument, the installer sets up whichever hosts it finds. To choose:
 
-| Host | Command | Installs to |
+| Host | Install | You type |
 |---|---|---|
-| OpenCode V2 | `./install.sh opencode` | `~/.config/opencode/skills/data-broker-removal/` + `~/.config/opencode/commands/privacy-cleanup.md` |
-| Claude Code | `./install.sh claude` | `~/.claude/skills/data-broker-removal/` + `~/.claude/commands/privacy-cleanup.md` |
-| Codex | `./install.sh codex` | `~/.agents/skills/data-broker-removal/` |
-| All three | `./install.sh all` | the three locations above |
-
-Then run the campaign:
-
-| Host | Invoke |
-|---|---|
-| OpenCode | `/privacy-cleanup` |
-| Claude Code | `/privacy-cleanup` or `/data-broker-removal` |
-| Codex | `$data-broker-removal` (or pick it in `/skills`) |
+| OpenCode | `./install.sh opencode` | `/privacy-cleanup` |
+| Claude Code | `./install.sh claude` | `/privacy-cleanup` or `/data-broker-removal` |
+| Codex | `./install.sh codex` | `$data-broker-removal` |
+| All three | `./install.sh all` | |
 
 Plain language works too: "remove my data from data brokers", "do what Incogni
-does", "GDPR erasure request", "delete my personal data online", "people search
-sites".
+does", "GDPR erasure request".
 
-Per-host details, manual copy commands, project-scope installs, and reload
-behaviour are in [`setups/opencode/`](setups/opencode/README.md),
-[`setups/claude/`](setups/claude/README.md), and
-[`setups/codex/`](setups/codex/README.md).
+Setup notes with manual copy commands and project-local installs:
+[OpenCode](setups/opencode/README.md), [Claude Code](setups/claude/README.md),
+[Codex](setups/codex/README.md).
 
-## What happens
+## What it does
 
-1. **Interview.** One numbered message covering name variants, addresses for
-   ~10 years, phones, emails, countries and years, birth year, personal vs
-   business scope, sending address, detail level, escalation preference, and
-   CAPTCHA/ID handling. The agent then stops and waits. You can instead fill
-   `~/.local/share/privacy-cleanup/identity.json` yourself.
-2. **Inventory.** Web searches for the name, each phone, and each email; checks
-   of broker portals; every broker classified as confirmed listing, likely, not
-   found, or same-name collision. A name match alone is never treated as you.
-3. **State and tiers.** Local `identity.json`, `brokers.json`, and
-   `send-log.json`, all `0600`, under `~/.local/share/privacy-cleanup/`.
-   Brokers are tiered A–G, from confirmed listings to credit files.
-4. **Send.** Email-first. Each message is composed through Gmail's prefill URL,
-   verified in the page (recipient chip, subject, untruncated body), sent with a
-   real click, and confirmed by the "Message sent" toast. Sends are paced and
-   logged. Letters name the broker, the exact record, and any collision risk.
-5. **Letter.** GDPR Articles 15, 17, 21, 16 and 7(3); the specific record;
-   suppression-record question; a limit on identity verification; a 30-day
-   deadline under Article 12(3); the right authority for your country.
-6. **Track and escalate.** Deadlines are logged. At +30 days the agent files a
-   complaint with the competent authority only if you chose that, and only with
-   proof of delivery, 30 days elapsed, and no substantive reply. You get a copy.
-7. **Report.** Confirmed listings, sent, queued for you, likely held, and limits.
+1. **Asks.** One message with every question: name variants, addresses for the
+   last ten years, phone numbers, emails, countries and years, birth year,
+   personal or business scope, which mailbox to send from, how much detail to
+   include, and whether to file complaints automatically.
+2. **Finds.** Searches your name, each phone number and each email, then checks
+   the broker portals. Each broker becomes a confirmed listing, a likely record,
+   not found, or a same-name collision. A name alone is never treated as you.
+3. **Sorts.** Writes `identity.json`, `brokers.json` and `send-log.json` under
+   `~/.local/share/privacy-cleanup/`, all mode `0600`, and ranks brokers from
+   confirmed listings down to credit files.
+4. **Sends.** Email first. It fills Gmail's compose window, checks the
+   recipient, subject and body, clicks Send, and waits for Gmail's "Message
+   sent" confirmation. Sends are paced and logged. Each letter names the record
+   it is about, with a warning where someone with your name is a different
+   person.
+5. **Cites the law.** GDPR Articles 15, 17, 21, 16 and 7(3), the specific
+   record, a question about what suppression record the broker will keep, a
+   limit on identity checks, and a 30-day deadline under Article 12(3).
+6. **Follows up.** Tracks every deadline. At day 30 it files a complaint with
+   the right authority, but only if you asked for that, only with proof the
+   email arrived, and only when there was no real reply. You get a copy.
+7. **Reports.** Confirmed listings, what was sent, what is waiting on you, what
+   is probably held but unproven, and what it could not do.
 
-## Repository layout
+## Limits
 
-```
-universal/
-  SKILL.md                      the method — identical for every host
-  references/request-template.md
-  references/brokers-seed.json
-setups/
-  opencode/README.md
-  opencode/commands/privacy-cleanup.md
-  claude/README.md
-  claude/commands/privacy-cleanup.md
-  codex/README.md
-  codex/agents/openai.yaml
-install.sh                      auto-detect, per-host, or all
-```
-
-`universal/` is the source of truth. The `setups/` directories contain only the
-front door: an install note, the host-specific command file, and Codex's optional
-UI metadata. Nothing about the method is duplicated.
-
-## Honest limits
-
-- **No guarantee.** A broker can refuse, ignore, or re-add you. Suppression
-  records help against re-scraping but are not universal.
-- **Public professional data is not removable.** Your own site, LinkedIn,
-  GitHub and press mentions are sources, not listings. The realistic goal is
-  erasure of copies plus suppression.
-- **Some work is yours.** CAPTCHAs, SMS codes, and identity-document checks are
-  queued for you. The agent will not upload ID without a stated reason and your
-  approval — and often the right answer is to refuse a blanket demand.
-- **Email reveals a live address.** Sending from your mailbox confirms the
-  address to the broker. That is the same trade every removal service makes.
-- **Not everything is visible.** Records behind logins can only be found with
-  an Article 15 access request. "Likely held" is a probability, not proof.
+- **No guarantee.** A broker can refuse, ignore you, or add you back. A
+  suppression record helps, but it is not permanent.
+- **Public professional data stays.** Your site, LinkedIn, GitHub and press
+  mentions are sources, not listings. The realistic goal is deleting copies and
+  stopping re-scraping.
+- **Some steps are yours.** CAPTCHAs, SMS codes and ID checks are queued for
+  you. The agent will not upload a document without a stated reason and your
+  approval, and often the right answer is to refuse.
+- **Email confirms your address.** Sending from your mailbox tells the broker
+  that the address is live. Every removal service makes the same trade.
+- **Some records are invisible.** Anything behind a login can only be found
+  with an Article 15 access request. "Likely held" is a probability, not proof.
 - **Credit files cannot be erased.** Accurate credit data is access and
-  correction only. Company/director records are similar.
-- **Complaints are not payouts.** A supervisory authority may take months and
-  may not act. The skill does not promise fines, compensation, or deletion.
-- **Not legal advice.** The agent is not a lawyer and does not provide legal
-  advice. It cites rights and sends factual requests.
-- **Never pay.** No removal site, reputation service, or cold caller should be
-  paid. This campaign is free.
+  correction only. Company and director records are similar.
+- **A complaint is not a payout.** Regulators can take months and may do
+  nothing. No fines, compensation or deletion are promised.
+- **Not legal advice.** The agent is not a lawyer. It cites rights and sends
+  factual requests.
+- **Never pay.** No removal site, reputation service or cold caller should be
+  paid for this.
 
-## Privacy and removal
+## Your data
 
-- State lives in `~/.local/share/privacy-cleanup/`. Back it up only if you
-  accept that it contains personal data.
-- The skill files themselves never contain your name, address, phone, email,
-  employer, or listing URLs.
-- To uninstall:
+- Campaign files live in `~/.local/share/privacy-cleanup/`. Back them up only if
+  you accept that they contain personal data.
+- The skill files contain no personal data.
+- Uninstall:
 
   ```sh
   ./install.sh uninstall          # all hosts
   ./install.sh uninstall claude   # or opencode / codex
   ```
 
-  Then delete `~/.local/share/privacy-cleanup/` if you no longer need the log.
+  Delete `~/.local/share/privacy-cleanup/` separately if you no longer want the
+  log.
+
+## Repository layout
+
+```
+universal/     the skill and its references, identical on every host
+setups/        install notes, command files, Codex metadata
+install.sh     install, auto-detect or uninstall
+```
 
 ## Portability
 
-The workflow is agent-agnostic: web search plus browser automation is enough.
-The Gmail prefill technique assumes a logged-in Gmail tab in the browser the
-agent controls. With another provider, use its compose prefill or drafts. With
-no browser or mail tool, the agent must say so and hand you ready-to-send
-drafts — never claim a message was sent when it was only written.
+The workflow only needs web search and a browser. The Gmail technique assumes a
+logged-in Gmail tab in the browser the agent controls; another provider means
+its own compose window or drafts. Without browser automation the agent produces
+drafts and a queue, and must not claim anything was sent.
 
 ## License
 
