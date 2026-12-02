@@ -39,9 +39,8 @@ Optional context is passed through:
 /privacy-cleanup I live in Portugal, personal and work data, no ID uploads
 ```
 
-You can also ask in plain language — "remove my data from data brokers", "do
-what Incogni does", "GDPR erasure request" — and the skill description will
-trigger it.
+You can also ask in plain language — "remove my data from data brokers",
+"GDPR erasure request" — and the skill description will trigger it.
 
 OpenCode reloads skills and commands on save. If the command does not appear,
 run `/reload`, or restart OpenCode.

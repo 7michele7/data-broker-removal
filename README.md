@@ -5,8 +5,8 @@ campaign for one person. It asks for your details, finds where you are listed,
 emails the brokers, tracks the 30-day deadlines, and complains to the regulator
 if they ignore you.
 
-It does the same job as Incogni, from your own mailbox, for free. Everything it
-learns stays on your machine.
+It runs from your own mailbox, for free. Everything it learns stays on your
+machine.
 
 ## Requirements
 
@@ -34,8 +34,8 @@ With no argument, the installer sets up whichever hosts it finds. To choose:
 | Codex | `./install.sh codex` | `$data-broker-removal` |
 | All three | `./install.sh all` | |
 
-Plain language works too: "remove my data from data brokers", "do what Incogni
-does", "GDPR erasure request".
+Plain language works too: "remove my data from data brokers", "GDPR erasure
+request", "delete my personal data online".
 
 Setup notes with manual copy commands and project-local installs:
 [OpenCode](setups/opencode/README.md), [Claude Code](setups/claude/README.md),

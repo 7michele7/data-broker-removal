@@ -39,8 +39,8 @@ or directly:
 /data-broker-removal
 ```
 
-Plain language also works — "remove my data from data brokers", "do what Incogni
-does", "GDPR erasure request".
+Plain language also works — "remove my data from data brokers", "GDPR erasure
+request".
 
 If the skill does not appear, run `/reload-skills`. Changes under
 `~/.claude/skills/` are detected without a restart.

@@ -37,8 +37,7 @@ $data-broker-removal
 
 or explicitly open the skill picker with `/skills` and choose **Data Broker
 Removal**. Plain language also triggers it, because the description carries the
-usual phrases: "remove my data from data brokers", "do what Incogni does",
-"GDPR erasure request".
+usual phrases: "remove my data from data brokers", "GDPR erasure request".
 
 Codex custom prompts in `~/.codex/prompts/` are deprecated, so there is no
 `/privacy-cleanup` file for Codex. Use `$data-broker-removal`, or add this line
