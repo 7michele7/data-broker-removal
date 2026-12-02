@@ -1,9 +1,9 @@
 # Data Broker Removal
 
 A skill for OpenCode, Claude Code and Codex that runs a GDPR data-broker removal
-campaign for one person. It asks for your details, finds where you are listed,
-emails the brokers, tracks the 30-day deadlines, and complains to the regulator
-if they ignore you.
+campaign for one person. It asks for your details, shows you a table of what the
+web holds about you, emails the brokers, tracks the 30-day deadlines, and
+complains to the regulator if they ignore you.
 
 It runs from your own mailbox, for free. Everything it learns stays on your
 machine.
@@ -47,9 +47,12 @@ Setup notes with manual copy commands and project-local installs:
    last ten years, phone numbers, emails, countries and years, birth year,
    personal or business scope, which mailbox to send from, how much detail to
    include, and whether to file complaints automatically.
-2. **Finds.** Searches your name, each phone number and each email, then checks
-   the broker portals. Each broker becomes a confirmed listing, a likely record,
-   not found, or a same-name collision. A name alone is never treated as you.
+2. **Shows you the table.** Searches your name, each phone number and each
+   email, then checks the broker portals. Every result goes into one table:
+   source, link, what it displays, which identifiers match you, and confidence.
+   Same-name collisions get their own row so they are never deleted by mistake.
+   Broker portals that came back clean are listed too. Nothing is sent until you
+   approve the rows.
 3. **Sorts.** Writes `identity.json`, `brokers.json` and `send-log.json` under
    `~/.local/share/privacy-cleanup/`, all mode `0600`, and ranks brokers from
    confirmed listings down to credit files.
@@ -64,8 +67,9 @@ Setup notes with manual copy commands and project-local installs:
 6. **Follows up.** Tracks every deadline. At day 30 it files a complaint with
    the right authority, but only if you asked for that, only with proof the
    email arrived, and only when there was no real reply. You get a copy.
-7. **Reports.** Confirmed listings, what was sent, what is waiting on you, what
-   is probably held but unproven, and what it could not do.
+7. **Reports.** The same exposure table with a status column, plus what was
+   sent, what is waiting on you, what is probably held but unproven, and what it
+   could not do.
 
 ## Limits
 

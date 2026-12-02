@@ -97,7 +97,41 @@ collision and write down the distinguishing facts (employer, city, age) so every
 letter can exclude that person by name. Never ask a broker to delete the other
 person's record.
 
-If the search finds nothing, say so plainly. Do not manufacture exposure.
+### Show the table before anything else
+
+The first output after the interview is a single table of what the web holds
+about the user. Do not draft a letter, open a broker form or send anything until
+the user has seen it and approved the rows to action.
+
+| # | Source | Link | What it shows | Matched on | Confidence | Action |
+|---|---|---|---|---|---|---|
+| 1 | {{broker}} | {{url}} | {{role, employer, city, phone, email it displays}} | {{two or more identifiers}} | confirmed | erase + suppress |
+| 2 | {{broker}} | {{url}} | {{what the record claims}} | {{identifier}} | likely | Art. 15 + erasure |
+| 3 | {{broker}} | — | {{the other person's role and city}} | — | collision | exclude, do not contact |
+
+Rules for the table:
+
+- Sort it: confirmed first, then likely, then collisions.
+- **What it shows** must be concrete. "Principal engineer at Cloudflare, Lisbon,
+  work email and Italian mobile", not "personal data".
+- **Matched on** names the identifiers that make the record the user's, not a
+  namesake's.
+- A collision is its own row, naming the other person's employer and city, so
+  every letter can exclude them.
+- Below the table, give a three-line summary: how many confirmed, how many
+  likely, and the single worst exposure.
+- Then ask which rows to action and wait. Silence or "looks good" is not
+  approval; the user must name the rows or say all.
+
+Brokers that were checked and came back clean go in a second, shorter table, so
+the user can see the work rather than a vague "nothing found":
+
+| Source | What was searched | Result |
+|---|---|---|
+| {{broker}} | {{name / phone / email}} | not found |
+
+If the search finds nothing at all, say so plainly and show the checked table.
+Do not manufacture exposure.
 
 ## Step 3 — State directory and tiers
 
@@ -282,11 +316,16 @@ State these to the user and follow them:
 
 ## Step 8 — Final report
 
-End with this structure, counts first:
+End by repeating the Step 2 table with a status column, then the counts:
 
 ```markdown
-## Confirmed listings
-- {{broker}} — {{url}} — {{what it shows}} — {{status}}
+## Exposure and status
+
+| # | Source | Link | What it shows | Confidence | Status |
+|---|---|---|---|---|---|
+| 1 | {{broker}} | {{url}} | {{what it displays}} | confirmed | sent {{date}} |
+| 2 | {{broker}} | {{url}} | {{what it claims}} | likely | queued: CAPTCHA |
+| 3 | {{broker}} | — | {{other person}} | collision | excluded |
 
 ## Requests sent
 - {{n}} sent, {{n}} awaiting reply, {{n}} replied, {{n}} refused/bounced
