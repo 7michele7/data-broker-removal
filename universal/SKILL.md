@@ -1,5 +1,5 @@
 ---
-name: Data Broker Removal
+name: data-broker-removal
 description: Runs a GDPR data-broker removal campaign end to end — interview, inventory, tiered broker plan, email requests, tracking and supervisory-authority escalation. Use when the user says "remove my data from data brokers", "do what Incogni does", "GDPR erasure request", "delete my personal data online", or "people search sites".
 ---
 
@@ -305,9 +305,16 @@ Add the next review date (the earliest deadline) and where the state lives.
 
 ## Portability
 
-Works with any agent that has web search plus browser automation and access to
-a logged-in mail session. The Gmail technique assumes a logged-in Gmail tab in
-the browser the agent controls; with another mail provider, use its compose
-prefill or drafts. Without browser automation, the skill degrades to inventory,
-letter generation, and a tracked queue the user sends manually. Never pretend
-the degraded mode sent anything.
+This one file is the method for every supported host. It only assumes the agent
+can search the web, read files beside this one, and either drive a browser and
+mail session or hand the user drafts.
+
+- **OpenCode, Claude Code, Codex** — install the same folder; only the command
+  you type differs (`/privacy-cleanup`, `/data-broker-removal`,
+  `$data-broker-removal`). See the setup notes for your host.
+- **Other agents** — any agent that loads `SKILL.md` and can browse can run it.
+- **Mail** — the Gmail technique assumes a logged-in Gmail tab in the browser
+  the agent controls. With another provider, use its compose prefill or drafts.
+- **No browser automation** — degrade to inventory, letter generation, and a
+  tracked queue the user sends manually. Never pretend the degraded mode sent
+  anything.

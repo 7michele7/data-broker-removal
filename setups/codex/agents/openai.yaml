@@ -1,0 +1,7 @@
+interface:
+  display_name: "Data Broker Removal"
+  short_description: "Run a free GDPR erasure campaign against data brokers"
+  default_prompt: "Run a data-broker removal campaign: interview me first, then inventory, send, track and escalate."
+
+policy:
+  allow_implicit_invocation: true

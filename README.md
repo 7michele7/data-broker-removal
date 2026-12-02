@@ -1,23 +1,26 @@
-# Privacy Cleanup — a portable data-broker removal skill
+# Data Broker Removal
 
-A skill and slash command that let an agent run a GDPR data-broker removal
-campaign for one person, end to end: interview, inventory, tiered broker list,
-personalised erasure requests, tracking, and escalation to a data-protection
-authority. In effect: Incogni, but run locally by the user's own agent.
+A portable agent skill that runs a GDPR data-broker removal campaign for one
+person, end to end: interview, inventory, tiered broker list, personalised
+erasure requests, tracking, and escalation to a data-protection authority.
+In effect — Incogni, but free, run locally by your own agent.
 
-The package contains no personal data. Everything the campaign learns stays in a
+One universal method, three front doors: **OpenCode**, **Claude Code**, and
+**Codex**. The skill file is identical everywhere; only the install path and the
+command you type change.
+
+The package contains no personal data. Everything a campaign learns stays in a
 local state directory with mode `0600`.
 
 ## What you need
 
-- OpenCode V2 (or any agent that can load skills and has web search).
+- OpenCode V2, Claude Code, or Codex. Any other agent that can load a
+  `SKILL.md` and search the web also works.
 - For sending: browser automation with a logged-in Gmail tab, or another mail
   tool. Without it the skill still works, but only produces drafts and a queue.
 - About 30–60 minutes for the interview and inventory, then a few minutes a week.
 
 ## Install
-
-### Clone and run the installer
 
 ```sh
 git clone https://github.com/7michele7/data-broker-removal.git
@@ -25,45 +28,32 @@ cd data-broker-removal
 ./install.sh
 ```
 
-### Or copy the two directories by hand
+With no argument the installer detects which hosts you have and installs for
+each. To be explicit:
 
-```sh
-mkdir -p ~/.config/opencode/skills ~/.config/opencode/commands
-cp -R skills/data-broker-removal ~/.config/opencode/skills/
-cp commands/privacy-cleanup.md ~/.config/opencode/commands/
-```
+| Host | Command | Installs to |
+|---|---|---|
+| OpenCode V2 | `./install.sh opencode` | `~/.config/opencode/skills/data-broker-removal/` + `~/.config/opencode/commands/privacy-cleanup.md` |
+| Claude Code | `./install.sh claude` | `~/.claude/skills/data-broker-removal/` + `~/.claude/commands/privacy-cleanup.md` |
+| Codex | `./install.sh codex` | `~/.agents/skills/data-broker-removal/` |
+| All three | `./install.sh all` | the three locations above |
 
-No restart is needed: OpenCode watches its config and reloads skills and
-commands on save. If `/privacy-cleanup` does not appear, run `/reload`.
+Then run the campaign:
 
-Check that the layout is:
+| Host | Invoke |
+|---|---|
+| OpenCode | `/privacy-cleanup` |
+| Claude Code | `/privacy-cleanup` or `/data-broker-removal` |
+| Codex | `$data-broker-removal` (or pick it in `/skills`) |
 
-```
-~/.config/opencode/skills/data-broker-removal/SKILL.md
-~/.config/opencode/skills/data-broker-removal/references/request-template.md
-~/.config/opencode/skills/data-broker-removal/references/brokers-seed.json
-~/.config/opencode/commands/privacy-cleanup.md
-```
+Plain language works too: "remove my data from data brokers", "do what Incogni
+does", "GDPR erasure request", "delete my personal data online", "people search
+sites".
 
-The skill ID comes from the directory name: `data-broker-removal`.
-
-## Invoke
-
-In OpenCode:
-
-```
-/privacy-cleanup
-```
-
-Optional context is passed through, for example:
-
-```
-/privacy-cleanup I live in Portugal, personal and work data, no ID uploads
-```
-
-You can also just ask in plain language: "remove my data from data brokers",
-"do what Incogni does", "GDPR erasure request", "delete my personal data
-online", or "people search sites". The skill's description should trigger.
+Per-host details, manual copy commands, project-scope installs, and reload
+behaviour are in [`setups/opencode/`](setups/opencode/README.md),
+[`setups/claude/`](setups/claude/README.md), and
+[`setups/codex/`](setups/codex/README.md).
 
 ## What happens
 
@@ -89,6 +79,27 @@ online", or "people search sites". The skill's description should trigger.
    complaint with the competent authority only if you chose that, and only with
    proof of delivery, 30 days elapsed, and no substantive reply. You get a copy.
 7. **Report.** Confirmed listings, sent, queued for you, likely held, and limits.
+
+## Repository layout
+
+```
+universal/
+  SKILL.md                      the method — identical for every host
+  references/request-template.md
+  references/brokers-seed.json
+setups/
+  opencode/README.md
+  opencode/commands/privacy-cleanup.md
+  claude/README.md
+  claude/commands/privacy-cleanup.md
+  codex/README.md
+  codex/agents/openai.yaml
+install.sh                      auto-detect, per-host, or all
+```
+
+`universal/` is the source of truth. The `setups/` directories contain only the
+front door: an install note, the host-specific command file, and Codex's optional
+UI metadata. Nothing about the method is duplicated.
 
 ## Honest limits
 
@@ -119,8 +130,14 @@ online", or "people search sites". The skill's description should trigger.
   accept that it contains personal data.
 - The skill files themselves never contain your name, address, phone, email,
   employer, or listing URLs.
-- To uninstall, delete the skill and command directories above, then delete the
-  state directory if you no longer need the log.
+- To uninstall:
+
+  ```sh
+  ./install.sh uninstall          # all hosts
+  ./install.sh uninstall claude   # or opencode / codex
+  ```
+
+  Then delete `~/.local/share/privacy-cleanup/` if you no longer need the log.
 
 ## Portability
 
@@ -129,3 +146,7 @@ The Gmail prefill technique assumes a logged-in Gmail tab in the browser the
 agent controls. With another provider, use its compose prefill or drafts. With
 no browser or mail tool, the agent must say so and hand you ready-to-send
 drafts — never claim a message was sent when it was only written.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
