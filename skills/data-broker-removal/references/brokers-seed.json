@@ -1,0 +1,415 @@
+{
+  "version": 1,
+  "note": "Starter list only. Verify every route before sending; brokers change forms and addresses. Tier A is assigned at runtime from confirmed public listings, not from this file. Contact addresses are public privacy/DPO mailboxes, not personal data.",
+  "tiers": {
+    "A": "Confirmed public listing found during inventory",
+    "B": "Professional / B2B contact database",
+    "C": "Lower-tier B2B directory or enrichment provider",
+    "D": "Consumer marketing compiler or people-search directory",
+    "E": "Ad-tech, matches on cookie or device identifiers",
+    "F": "Phone-number app, needs SMS or CAPTCHA",
+    "G": "Credit or company record, access and correction only"
+  },
+  "brokers": [
+    {
+      "id": "rocketreach",
+      "name": "RocketReach",
+      "category": "professional",
+      "default_tier": "B",
+      "country": "US",
+      "route": "https://rocketreach.co/remove-profile",
+      "email": "privacy@rocketreach.co",
+      "notes": "Publishes an EU representative route for Article 27 requests; copy the representative when the user is in the EU."
+    },
+    {
+      "id": "successai",
+      "name": "Success.ai",
+      "category": "professional",
+      "default_tier": "B",
+      "country": "US",
+      "route": "https://success.ai/",
+      "email": "support@success.ai",
+      "notes": "Publishes an opt-out page and states that it keeps a suppression file."
+    },
+    {
+      "id": "apollo",
+      "name": "Apollo.io",
+      "category": "professional",
+      "default_tier": "B",
+      "country": "US",
+      "route": "https://www.apollo.io/privacy-policy/remove",
+      "email": "privacy@apollo.io",
+      "notes": "Removal form may require a business email; use the user's work address only with consent."
+    },
+    {
+      "id": "zoominfo",
+      "name": "ZoomInfo",
+      "category": "professional",
+      "default_tier": "B",
+      "country": "US",
+      "route": "https://privacyrequest.zoominfo.com/remove/verify",
+      "email": "privacy@zoominfo.com",
+      "notes": "Verification step; may demand identity documents. Queue rather than upload."
+    },
+    {
+      "id": "lusha",
+      "name": "Lusha",
+      "category": "professional",
+      "default_tier": "B",
+      "country": "IL",
+      "route": "https://www.lusha.com/privacy-center/request-removal/",
+      "email": "privacy@lusha.com",
+      "notes": "EU-facing removal centre."
+    },
+    {
+      "id": "cognism",
+      "name": "Cognism",
+      "category": "professional",
+      "default_tier": "B",
+      "country": "UK",
+      "route": "https://cognism.privacy.saymine.io/cognism",
+      "email": "privacy@cognism.com",
+      "notes": "UK/EEA B2B database; public-source profiles."
+    },
+    {
+      "id": "kaspr",
+      "name": "Kaspr",
+      "category": "professional",
+      "default_tier": "B",
+      "country": "FR",
+      "route": "https://kaspr.privacy.saymine.io/kaspr",
+      "email": "privacy@kaspr.io",
+      "notes": "French B2B contact database."
+    },
+    {
+      "id": "leadiq",
+      "name": "LeadIQ",
+      "category": "professional",
+      "default_tier": "B",
+      "country": "US",
+      "route": "https://privacy.leadiq.com",
+      "email": "privacy@leadiq.com",
+      "notes": "States that removed people are added to a suppression list."
+    },
+    {
+      "id": "contactout",
+      "name": "ContactOut",
+      "category": "professional",
+      "default_tier": "B",
+      "country": "US",
+      "route": "https://contactout.com/optout",
+      "email": "privacy@contactout.com",
+      "notes": "High collision risk on common names; always include the collision paragraph when inventory finds a same-name record."
+    },
+    {
+      "id": "dealfront",
+      "name": "Dealfront (Leadfeeder)",
+      "category": "professional",
+      "default_tier": "B",
+      "country": "DE",
+      "route": "https://privacycockpit.leadfeeder.com/",
+      "email": "privacy@dealfront.com",
+      "notes": "Portal sends a magic link; the email route may be faster."
+    },
+    {
+      "id": "kompass",
+      "name": "Kompass",
+      "category": "professional",
+      "default_tier": "B",
+      "country": "FR",
+      "route": "https://www.kompass.com/",
+      "email": "dpo@kompass.com",
+      "notes": "B2B directory with public-source records."
+    },
+    {
+      "id": "uplead",
+      "name": "UpLead",
+      "category": "professional",
+      "default_tier": "C",
+      "country": "US",
+      "route": "https://www.uplead.com/privacy-policy/",
+      "email": "privacy@uplead.com",
+      "notes": "Verify the current privacy address before sending."
+    },
+    {
+      "id": "signalhire",
+      "name": "SignalHire",
+      "category": "professional",
+      "default_tier": "C",
+      "country": "US",
+      "route": "https://www.signalhire.com/privacy-policy",
+      "email": "privacy@signalhire.com",
+      "notes": "Verify the current privacy address before sending."
+    },
+    {
+      "id": "madisonlogic",
+      "name": "Madison Logic",
+      "category": "professional",
+      "default_tier": "C",
+      "country": "US",
+      "route": "https://www.madisonlogic.com/privacy/",
+      "email": "",
+      "notes": "Web form only; check for a privacy email on the policy page."
+    },
+    {
+      "id": "clearbit",
+      "name": "Clearbit (HubSpot)",
+      "category": "professional",
+      "default_tier": "C",
+      "country": "US",
+      "route": "https://www.hubspot.com/privacy-policy",
+      "email": "privacy@clearbit.com",
+      "notes": "Enrichment provider; HubSpot privacy centre handles requests."
+    },
+    {
+      "id": "spokeo",
+      "name": "Spokeo",
+      "category": "people-search",
+      "default_tier": "D",
+      "country": "US",
+      "route": "https://www.spokeo.com/optout",
+      "email": "",
+      "notes": "Requires the listing URL; opt-out is per record and may be re-added."
+    },
+    {
+      "id": "whitepages",
+      "name": "Whitepages",
+      "category": "people-search",
+      "default_tier": "D",
+      "country": "US",
+      "route": "https://www.whitepages.com/suppression-requests",
+      "email": "",
+      "notes": "Phone verification may be required; queue for the user."
+    },
+    {
+      "id": "beenverified",
+      "name": "BeenVerified",
+      "category": "people-search",
+      "default_tier": "D",
+      "country": "US",
+      "route": "https://www.beenverified.com/app/optout/search",
+      "email": "",
+      "notes": "Opt-out by record; email confirmation link."
+    },
+    {
+      "id": "mylife",
+      "name": "MyLife",
+      "category": "people-search",
+      "default_tier": "D",
+      "country": "US",
+      "route": "https://www.mylife.com/ccpa/index.pubview",
+      "email": "",
+      "notes": "Aggressive re-listing; repeat check after 90 days."
+    },
+    {
+      "id": "peoplefinders",
+      "name": "PeopleFinders",
+      "category": "people-search",
+      "default_tier": "D",
+      "country": "US",
+      "route": "https://www.peoplefinders.com/opt-out",
+      "email": "",
+      "notes": "Opt-out by record; may require phone verification."
+    },
+    {
+      "id": "intelius",
+      "name": "Intelius",
+      "category": "people-search",
+      "default_tier": "D",
+      "country": "US",
+      "route": "https://www.intelius.com/opt-out",
+      "email": "",
+      "notes": "Opt-out by record."
+    },
+    {
+      "id": "truepeoplesearch",
+      "name": "TruePeopleSearch",
+      "category": "people-search",
+      "default_tier": "D",
+      "country": "US",
+      "route": "https://www.truepeoplesearch.com/removal",
+      "email": "",
+      "notes": "Removal link on each record; CAPTCHA likely."
+    },
+    {
+      "id": "fastpeoplesearch",
+      "name": "FastPeopleSearch",
+      "category": "people-search",
+      "default_tier": "D",
+      "country": "US",
+      "route": "https://www.fastpeoplesearch.com/removal",
+      "email": "",
+      "notes": "Removal link on each record; CAPTCHA likely."
+    },
+    {
+      "id": "radaris",
+      "name": "Radaris",
+      "category": "people-search",
+      "default_tier": "D",
+      "country": "US",
+      "route": "https://radaris.com/control/privacy",
+      "email": "",
+      "notes": "Account-based control panel; may require email confirmation."
+    },
+    {
+      "id": "acxiom",
+      "name": "Acxiom",
+      "category": "consumer-marketing",
+      "default_tier": "D",
+      "country": "US",
+      "route": "https://www.acxiom.com/optout/",
+      "email": "",
+      "notes": "Use the international route; there may be no country-specific page."
+    },
+    {
+      "id": "epsilon",
+      "name": "Epsilon",
+      "category": "consumer-marketing",
+      "default_tier": "D",
+      "country": "US",
+      "route": "https://legal.epsilon.com/dsr",
+      "email": "",
+      "notes": "Consumer marketing lists; data-subject request form."
+    },
+    {
+      "id": "liveramp",
+      "name": "LiveRamp",
+      "category": "consumer-marketing",
+      "default_tier": "D",
+      "country": "US",
+      "route": "https://liveramp.com/privacy/",
+      "email": "",
+      "notes": "Identity matching; use the regional privacy route."
+    },
+    {
+      "id": "weborama",
+      "name": "Weborama",
+      "category": "adtech",
+      "default_tier": "E",
+      "country": "FR",
+      "route": "https://weborama.com/en/privacy-policy/",
+      "email": "privacy@weborama.com",
+      "notes": "Matches on cookie or hashed email; name-only requests often match nothing."
+    },
+    {
+      "id": "numberly",
+      "name": "Numberly",
+      "category": "adtech",
+      "default_tier": "E",
+      "country": "FR",
+      "route": "https://numberly.com/en/privacy/",
+      "email": "dpo@numberly.com",
+      "notes": "Identifier-based; low yield without a cookie or device id."
+    },
+    {
+      "id": "rtbhouse",
+      "name": "RTB House",
+      "category": "adtech",
+      "default_tier": "E",
+      "country": "PL",
+      "route": "https://www.rtbhouse.com/privacy-center",
+      "email": "",
+      "notes": "Identifier-based; use the privacy centre."
+    },
+    {
+      "id": "criteo",
+      "name": "Criteo",
+      "category": "adtech",
+      "default_tier": "E",
+      "country": "FR",
+      "route": "https://www.criteo.com/privacy/your-rights/",
+      "email": "",
+      "notes": "Identifier-based; opt-out is usually cookie-scoped."
+    },
+    {
+      "id": "quantcast",
+      "name": "Quantcast",
+      "category": "adtech",
+      "default_tier": "E",
+      "country": "US",
+      "route": "https://data-access.quantserve.com/gdpr/",
+      "email": "",
+      "notes": "Cannot verify without a Quantcast cookie; low yield."
+    },
+    {
+      "id": "sirdata",
+      "name": "Sirdata",
+      "category": "adtech",
+      "default_tier": "E",
+      "country": "FR",
+      "route": "https://www.sirdata.com/en/Privacy",
+      "email": "",
+      "notes": "Identifier-based; use the privacy page."
+    },
+    {
+      "id": "truecaller",
+      "name": "Truecaller",
+      "category": "phone-app",
+      "default_tier": "F",
+      "country": "SE",
+      "route": "https://www.truecaller.com/unlisting",
+      "email": "",
+      "notes": "Phone number plus CAPTCHA; queue for the user."
+    },
+    {
+      "id": "syncme",
+      "name": "Sync.me",
+      "category": "phone-app",
+      "default_tier": "F",
+      "country": "CY",
+      "route": "https://sync.me/optout/",
+      "email": "",
+      "notes": "Phone plus SMS verification; queue for the user."
+    },
+    {
+      "id": "hiya",
+      "name": "Hiya",
+      "category": "phone-app",
+      "default_tier": "F",
+      "country": "US",
+      "route": "https://www.hiya.com/privacy",
+      "email": "privacy@hiya.com",
+      "notes": "Phone-number based; may require app-level verification."
+    },
+    {
+      "id": "crif-it",
+      "name": "CRIF (Italy)",
+      "category": "credit",
+      "default_tier": "G",
+      "country": "IT",
+      "route": "https://www.modulorichiesta.crif.com/consumers/Persona.aspx",
+      "email": "",
+      "notes": "Access and correction only; accurate credit data is not erasable."
+    },
+    {
+      "id": "experian-es",
+      "name": "Experian BADEXCUG (Spain)",
+      "category": "credit",
+      "default_tier": "G",
+      "country": "ES",
+      "route": "https://www.experian.es/legal/salir-fichero",
+      "email": "",
+      "notes": "Only if the user had Spanish credit or contracts."
+    },
+    {
+      "id": "equifax-es",
+      "name": "Equifax ASNEF (Spain)",
+      "category": "credit",
+      "default_tier": "G",
+      "country": "ES",
+      "route": "https://soluciones.equifax.es/consumidores/",
+      "email": "",
+      "notes": "Only if the user had Spanish credit or contracts."
+    },
+    {
+      "id": "dnb",
+      "name": "Dun & Bradstreet",
+      "category": "company-records",
+      "default_tier": "G",
+      "country": "US",
+      "route": "https://www.dnb.com/en-us/why-dnb/data-transparency.html",
+      "email": "",
+      "notes": "Relevant only for directors or sole traders; access and correction, not erasure."
+    }
+  ]
+}
